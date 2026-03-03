@@ -1,0 +1,29 @@
+# BoT-SORT optimizado para escenas con muchas personas
+#
+# Ventajas sobre ByteTrack estándar:
+#   - track_buffer alto → mantiene tracks "perdidos" más tiempo antes de
+#     eliminarlos, lo que reduce re-asignaciones de ID tras oclusiones
+#   - match_thresh estricto → menos intercambios de ID en multitudes
+#   - gmc_method → compensa el movimiento global de la cámara
+
+tracker_type: botsort
+
+# Umbrales de asociación detección ↔ track
+track_high_thresh: 0.45     # primera asociación (detecciones confiables)
+track_low_thresh:  0.10     # segunda asociación  (detecciones poco confiables)
+new_track_thresh:  0.55     # confianza mínima para crear un track nuevo
+
+# Mantener tracks perdidos ~3 segundos a 30 fps antes de descartarlos
+# Aumentar si la cámara es más lenta o las oclusiones son más largas
+track_buffer: 90
+
+# Umbral de IoU/distancia para asociar → valor alto = menos intercambios de ID
+match_thresh: 0.85
+
+# Compensación de Movimiento Global (evita drift cuando la cámara no es fija)
+gmc_method: sparseOptFlow
+
+# ReID por apariencia (desactivado; para activarlo instala: pip install boxmot)
+with_reid:         false
+proximity_thresh:  0.5
+appearance_thresh: 0.25
